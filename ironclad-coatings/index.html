@@ -1,0 +1,1162 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironclad Coatings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+<!--
+  ============================================================
+  IRONCLAD COATINGS — one-page site
+  BEFORE YOU LAUNCH, REPLACE EVERY [[ ]] PLACEHOLDER:
+    [[PHONE]]      [[EMAIL]]      [[CITY]]     [[SERVICE_AREA]]
+    [[SLOTS]]      [[PRICES]]     [[REVIEWS]]  [[PHOTOS]]
+  Search this file for "REPLACE" to find each one.
+  The quote form is front-end only — point it at Formspree,
+  Netlify Forms, or your own endpoint before going live.
+  ============================================================
+-->
+
+<style>
+/* ---------- TOKENS: light is the base, both themes defined ---------- */
+:root{
+  --ground:#EFF1F2;
+  --surface:#FFFFFF;
+  --surface-2:#E4E8EA;
+  --ink:#0C1418;
+  --steel:#5A6A72;
+  --hairline:#CFD6D9;
+  --accent:#0C6B75;
+  --accent-soft:#D6E9EA;
+  --accent-ink:#FFFFFF;
+  --signal:#B4780A;
+  --signal-soft:#F7E9C8;
+  --slab:#141D21;
+  --slab-ink:#EAF0F1;
+  --slab-steel:#93A5AC;
+  --slab-line:#2B383D;
+  --shadow:0 1px 2px rgba(12,20,24,.06), 0 8px 24px -12px rgba(12,20,24,.22);
+  --measure:64ch;
+  --r:4px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0B1215;
+    --surface:#131E22;
+    --surface-2:#1B282D;
+    --ink:#E7EEF0;
+    --steel:#93A5AC;
+    --hairline:#2B383D;
+    --accent:#19A6B2;
+    --accent-soft:#0E2E33;
+    --accent-ink:#04191C;
+    --signal:#E0A11B;
+    --signal-soft:#33280E;
+    --slab:#060D0F;
+    --slab-ink:#E7EEF0;
+    --slab-steel:#8DA0A7;
+    --slab-line:#243136;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0B1215;
+  --surface:#131E22;
+  --surface-2:#1B282D;
+  --ink:#E7EEF0;
+  --steel:#93A5AC;
+  --hairline:#2B383D;
+  --accent:#19A6B2;
+  --accent-soft:#0E2E33;
+  --accent-ink:#04191C;
+  --signal:#E0A11B;
+  --signal-soft:#33280E;
+  --slab:#060D0F;
+  --slab-ink:#E7EEF0;
+  --slab-steel:#8DA0A7;
+  --slab-line:#243136;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+h1,h2,h3,.display{
+  font-family:"Saira Condensed","Arial Narrow",sans-serif;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:-.005em;
+  line-height:.95;
+  text-wrap:balance;
+  margin:0;
+}
+h1{font-size:clamp(2.9rem,7.4vw,5.4rem);}
+h2{font-size:clamp(2.1rem,4.6vw,3.4rem);}
+h3{font-size:1.32rem;line-height:1.1;}
+p{margin:0;}
+
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.735rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.16em;
+  color:var(--accent);margin:0;
+}
+.eyebrow--slab{color:var(--slab-steel);}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+
+.wrap{width:min(1160px,92vw);margin-inline:auto;}
+.sec{padding-block:clamp(64px,8.5vw,116px);}
+.sec--slab{background:var(--slab);color:var(--slab-ink);}
+.sec--surface{background:var(--surface);}
+.stack{display:flex;flex-direction:column;gap:18px;}
+.stack--lg{gap:34px;}
+.lede{font-size:1.14rem;color:var(--steel);max-width:var(--measure);}
+.sec--slab .lede{color:var(--slab-steel);}
+.head{display:flex;flex-direction:column;gap:14px;max-width:var(--measure);margin-bottom:46px;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:"Saira Condensed",sans-serif;font-weight:700;
+  text-transform:uppercase;letter-spacing:.045em;font-size:1.08rem;
+  padding:16px 30px;border-radius:var(--r);border:2px solid transparent;
+  text-decoration:none;cursor:pointer;transition:transform .12s ease, background .18s ease, border-color .18s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn--primary{background:var(--accent);color:var(--accent-ink);}
+.btn--primary:hover{background:var(--ink);color:var(--ground);}
+.sec--slab .btn--primary:hover{background:#fff;color:#08171A;}
+.btn--ghost{border-color:currentColor;background:transparent;color:inherit;}
+.btn--ghost:hover{background:currentColor;}
+.btn--ghost:hover span{color:var(--slab);}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:60;background:var(--slab);color:var(--slab-ink);
+  border-bottom:1px solid var(--slab-line);
+}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px;}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;}
+.logo__mark{width:30px;height:30px;flex:none;}
+.logo__txt{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.32rem;letter-spacing:.01em;line-height:1;}
+.logo__txt small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:.55rem;letter-spacing:.24em;color:var(--slab-steel);margin-top:3px;}
+.nav__links{display:none;gap:26px;font-size:.9rem;font-weight:500;}
+.nav__links a{text-decoration:none;color:var(--slab-steel);}
+.nav__links a:hover{color:var(--slab-ink);}
+.nav__cta{display:flex;align-items:center;gap:16px;}
+.nav__phone{display:none;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.92rem;font-weight:500;}
+.nav .btn{padding:11px 20px;font-size:.94rem;}
+@media(min-width:900px){.nav__links{display:flex;}.nav__phone{display:block;}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--slab);color:var(--slab-ink);position:relative;overflow:hidden;}
+.hero__in{display:grid;gap:52px;padding-block:clamp(52px,7vw,86px) clamp(48px,6vw,72px);}
+@media(min-width:1000px){.hero__in{grid-template-columns:1.02fr .98fr;align-items:center;gap:64px;}}
+.hero h1{color:#fff;}
+.hero__lede{font-size:1.2rem;color:var(--slab-steel);max-width:52ch;}
+.hero__lede b{color:var(--slab-ink);font-weight:600;}
+.hero__note{font-family:"IBM Plex Mono",monospace;font-size:.79rem;color:var(--slab-steel);letter-spacing:.02em;}
+
+/* live floor */
+.floor{display:flex;flex-direction:column;gap:14px;}
+.floor__frame{
+  position:relative;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--slab-line);box-shadow:0 30px 60px -30px rgba(0,0,0,.85);
+  aspect-ratio:4/3;background:#0a0f11;
+}
+.floor__frame canvas{width:100%;height:100%;display:block;}
+.floor__tag{
+  position:absolute;left:12px;top:12px;
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(6,13,15,.74);color:#DCE6E8;padding:6px 10px;border-radius:3px;backdrop-filter:blur(6px);
+}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;}
+.sw{
+  display:flex;align-items:center;gap:9px;cursor:pointer;
+  background:transparent;border:1px solid var(--slab-line);border-radius:var(--r);
+  padding:8px 13px 8px 9px;color:var(--slab-steel);
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;
+  transition:border-color .15s ease,color .15s ease;
+}
+.sw:hover{border-color:var(--slab-steel);color:var(--slab-ink);}
+.sw[aria-pressed="true"]{border-color:var(--accent);color:#fff;}
+.sw__chip{width:19px;height:19px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);}
+
+/* ---------- spec strip ---------- */
+.specs{border-top:1px solid var(--slab-line);background:var(--slab);color:var(--slab-ink);}
+.specs__grid{display:grid;grid-template-columns:repeat(2,1fr);}
+@media(min-width:860px){.specs__grid{grid-template-columns:repeat(4,1fr);}}
+.spec{padding:26px 20px;border-right:1px solid var(--slab-line);border-bottom:1px solid var(--slab-line);display:flex;flex-direction:column;gap:5px;}
+@media(min-width:860px){.spec{border-bottom:0;}.spec:last-child{border-right:0;}}
+.spec__n{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:2.5rem;line-height:1;font-variant-numeric:tabular-nums;}
+.spec__n span{font-size:1.05rem;color:var(--slab-steel);margin-left:3px;}
+.spec__l{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--slab-steel);}
+
+/* ---------- generic cards ---------- */
+.grid{display:grid;gap:20px;}
+.grid--2{grid-template-columns:1fr;}
+.grid--3{grid-template-columns:1fr;}
+@media(min-width:760px){.grid--2{grid-template-columns:1fr 1fr;}.grid--3{grid-template-columns:repeat(3,1fr);}}
+.card{
+  background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r);
+  padding:28px;display:flex;flex-direction:column;gap:11px;
+}
+.sec--surface .card{background:var(--ground);}
+.card h3{color:var(--ink);}
+.card p{color:var(--steel);font-size:.97rem;}
+.card__fix{
+  font-family:"IBM Plex Mono",monospace;font-size:.76rem;line-height:1.55;letter-spacing:.01em;
+  color:var(--accent);border-top:1px dashed var(--hairline);padding-top:11px;margin-top:3px;
+}
+
+/* ---------- comparison ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--hairline);border-radius:var(--r);background:var(--surface);}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.93rem;}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--hairline);vertical-align:top;}
+thead th{
+  font-family:"IBM Plex Mono",monospace;font-size:.71rem;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--steel);
+  border-bottom:2px solid var(--ink);white-space:nowrap;
+}
+thead th.is-us{color:var(--accent);}
+tbody th{font-weight:600;color:var(--ink);white-space:nowrap;}
+td{color:var(--steel);}
+td.is-us{color:var(--ink);font-weight:600;background:var(--accent-soft);}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0;}
+tbody tr.row-total th,tbody tr.row-total td{border-top:2px solid var(--ink);font-size:1.02rem;}
+tbody tr.row-total td{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;}
+
+/* ---------- timeline ---------- */
+.tl{display:grid;gap:0;counter-reset:step;}
+@media(min-width:860px){.tl{grid-template-columns:repeat(4,1fr);}}
+.tl__i{
+  position:relative;padding:26px 22px 26px 0;
+  border-top:2px solid var(--slab-line);display:flex;flex-direction:column;gap:8px;
+}
+@media(min-width:860px){.tl__i{padding-right:30px;}}
+.tl__t{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.13em;color:var(--accent);text-transform:uppercase;}
+.tl__i h3{color:var(--slab-ink);}
+.tl__i p{color:var(--slab-steel);font-size:.95rem;}
+.tl__dot{position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--accent);border-radius:50%;}
+
+/* ---------- pricing ---------- */
+.anchor{
+  display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--hairline);border-radius:var(--r);
+  overflow:hidden;margin-bottom:38px;background:var(--surface);
+}
+.anchor__i{flex:1 1 190px;padding:20px 22px;border-right:1px solid var(--hairline);display:flex;flex-direction:column;gap:4px;}
+.anchor__i:last-child{border-right:0;background:var(--accent-soft);}
+.anchor__l{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);}
+.anchor__v{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:1.75rem;line-height:1;font-variant-numeric:tabular-nums;}
+.anchor__i:last-child .anchor__v{color:var(--accent);}
+
+.tiers{display:grid;gap:20px;align-items:start;}
+@media(min-width:880px){.tiers{grid-template-columns:repeat(3,1fr);}}
+.tier{
+  background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r);
+  padding:30px;display:flex;flex-direction:column;gap:16px;position:relative;
+}
+.tier--best{border:2px solid var(--accent);box-shadow:var(--shadow);}
+@media(min-width:880px){.tier--best{margin-top:-16px;padding-block:42px 34px;}}
+.tier__flag{
+  position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
+  background:var(--accent);color:var(--accent-ink);
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;padding:6px 14px;border-radius:2px;white-space:nowrap;
+}
+.tier__price{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:2.9rem;line-height:1;font-variant-numeric:tabular-nums;}
+.tier__price sub{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:400;color:var(--steel);letter-spacing:.08em;vertical-align:baseline;margin-left:7px;}
+.tier__for{font-size:.93rem;color:var(--steel);}
+.tier ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:.94rem;}
+.tier li{display:flex;gap:10px;align-items:flex-start;color:var(--steel);}
+.tier li b{color:var(--ink);font-weight:600;}
+.tick{flex:none;margin-top:5px;}
+.tier .btn{width:100%;margin-top:auto;}
+
+/* ---------- guarantee ---------- */
+.guar{
+  background:var(--slab);color:var(--slab-ink);border-radius:var(--r);
+  padding:clamp(30px,4.5vw,54px);display:grid;gap:38px;
+}
+@media(min-width:940px){.guar{grid-template-columns:.85fr 1.15fr;gap:56px;}}
+.guar h2{color:#fff;}
+.guar .lede{color:var(--slab-steel);}
+.seal{width:112px;height:112px;}
+.guar__list{display:grid;gap:22px;}
+@media(min-width:600px){.guar__list{grid-template-columns:1fr 1fr;}}
+.guar__i{display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--signal);padding-left:16px;}
+.guar__i h3{font-size:1.06rem;color:#fff;}
+.guar__i p{font-size:.92rem;color:var(--slab-steel);}
+
+/* ---------- proof ---------- */
+.quote{
+  background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r);
+  padding:26px;display:flex;flex-direction:column;gap:14px;
+}
+.quote blockquote{margin:0;font-size:1.02rem;line-height:1.55;}
+.quote figcaption{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.06em;color:var(--steel);}
+.sample{
+  align-self:flex-start;font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--signal);
+  background:var(--signal-soft);padding:4px 9px;border-radius:2px;
+}
+.stars{display:flex;gap:3px;color:var(--signal);}
+
+/* ---------- faq ---------- */
+.faq{border-top:1px solid var(--hairline);max-width:78ch;}
+details{border-bottom:1px solid var(--hairline);}
+summary{
+  cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;
+  font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:1.16rem;letter-spacing:.005em;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{
+  content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-family:"IBM Plex Mono",monospace;font-size:1.4rem;font-weight:400;color:var(--accent);
+}
+details[open] summary::after{content:"\2212";}
+details p{padding:0 0 22px;color:var(--steel);max-width:var(--measure);font-size:.98rem;}
+
+/* ---------- quote form ---------- */
+.quoteform{display:grid;gap:40px;}
+@media(min-width:980px){.quoteform{grid-template-columns:1.05fr .95fr;gap:60px;}}
+.qf{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r);padding:clamp(24px,3.4vw,36px);display:flex;flex-direction:column;gap:26px;}
+.qf__step{display:flex;flex-direction:column;gap:13px;}
+.qf__q{font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.14rem;display:flex;align-items:baseline;gap:10px;}
+.qf__q i{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:.72rem;color:var(--accent);letter-spacing:.1em;}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+@media(min-width:520px){.opts{grid-template-columns:repeat(4,1fr);}}
+.opt{
+  border:1px solid var(--hairline);border-radius:var(--r);background:var(--ground);
+  padding:14px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--steel);
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.opt:hover{border-color:var(--accent);color:var(--ink);}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:600;}
+.opt svg{color:var(--accent);}
+.opts--wide{grid-template-columns:1fr;}
+@media(min-width:520px){.opts--wide{grid-template-columns:repeat(3,1fr);}}
+.opt--row{flex-direction:row;justify-content:center;padding:13px;}
+.fields{display:grid;gap:11px;}
+@media(min-width:560px){.fields{grid-template-columns:1fr 1fr;}}
+label.fl{display:flex;flex-direction:column;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:.69rem;letter-spacing:.11em;text-transform:uppercase;color:var(--steel);}
+input,textarea{
+  font-family:"IBM Plex Sans",sans-serif;font-size:1rem;color:var(--ink);
+  background:var(--ground);border:1px solid var(--hairline);border-radius:var(--r);padding:12px 13px;width:100%;
+}
+input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft);}
+.qf__foot{display:flex;flex-direction:column;gap:11px;}
+.qf__micro{font-family:"IBM Plex Mono",monospace;font-size:.7rem;line-height:1.6;color:var(--steel);letter-spacing:.02em;}
+.qf__done{display:none;flex-direction:column;gap:10px;border-left:2px solid var(--accent);padding-left:16px;}
+.qf__done h3{color:var(--ink);}
+.qf__done p{color:var(--steel);font-size:.95rem;}
+.qf.is-done .qf__step,.qf.is-done .qf__foot{display:none;}
+.qf.is-done .qf__done{display:flex;}
+
+.side{display:flex;flex-direction:column;gap:26px;}
+.side__i{display:flex;gap:14px;align-items:flex-start;}
+.side__i svg{flex:none;color:var(--accent);margin-top:2px;}
+.side__i h3{font-size:1.04rem;}
+.side__i p{color:var(--steel);font-size:.94rem;}
+.slots{
+  border:1px solid var(--signal);background:var(--signal-soft);border-radius:var(--r);
+  padding:18px 20px;display:flex;flex-direction:column;gap:5px;
+}
+.slots strong{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:1.2rem;color:var(--ink);}
+.slots span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--steel);letter-spacing:.03em;}
+
+/* ---------- commercial ---------- */
+.comm{display:grid;gap:34px;}
+@media(min-width:900px){.comm{grid-template-columns:.9fr 1.1fr;gap:56px;}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  border:1px solid var(--hairline);border-radius:var(--r);padding:8px 13px;
+  font-family:"IBM Plex Mono",monospace;font-size:.73rem;letter-spacing:.07em;text-transform:uppercase;color:var(--steel);
+}
+
+/* ---------- footer + sticky ---------- */
+.foot{background:var(--slab);color:var(--slab-steel);padding-block:52px 90px;font-size:.9rem;}
+@media(min-width:760px){.foot{padding-bottom:52px;}}
+.foot__in{display:grid;gap:30px;}
+@media(min-width:760px){.foot__in{grid-template-columns:1.4fr 1fr 1fr;}}
+.foot h4{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--slab-ink);margin:0 0 12px;}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.foot a{text-decoration:none;}
+.foot a:hover{color:var(--slab-ink);}
+.foot__legal{border-top:1px solid var(--slab-line);margin-top:38px;padding-top:20px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.04em;}
+
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;
+  background:var(--slab);border-top:1px solid var(--slab-line);
+}
+@media(min-width:760px){.sticky{display:none;}}
+.sticky a{
+  padding:15px 8px;text-align:center;text-decoration:none;
+  font-family:"Saira Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1rem;
+}
+.sticky a:first-child{color:var(--slab-ink);}
+.sticky a:last-child{background:var(--accent);color:var(--accent-ink);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+  .btn:hover{transform:none;}
+}
+</style>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top">
+      <svg class="logo__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2 3 7v10c0 7.2 5.3 11.8 13 13 7.7-1.2 13-5.8 13-13V7L16 2Z" fill="#19A6B2"/>
+        <path d="M16 2 3 7v10c0 7.2 5.3 11.8 13 13V2Z" fill="#0C6B75"/>
+        <path d="M8.5 15.5h15M8.5 20h15" stroke="#060D0F" stroke-width="2.1" stroke-linecap="square"/>
+      </svg>
+      <span class="logo__txt">Ironclad<small>Coatings</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#system">The system</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#guarantee">Guarantee</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <!-- REPLACE [[PHONE]] everywhere it appears -->
+      <a class="nav__phone" href="tel:+15550000000">(555) 000-0000</a>
+      <a class="btn btn--primary" href="#quote">Get my price</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="wrap hero__in">
+    <div class="stack stack--lg">
+      <div class="stack">
+        <p class="eyebrow eyebrow--slab">One-day garage floors &middot; [[CITY]] &amp; [[SERVICE_AREA]]</p>
+        <h1>Your garage floor will never flake again.</h1>
+        <p class="hero__lede">
+          Diamond-ground concrete, a <b>100% solids epoxy</b> base and a <b>UV-stable polyaspartic</b> topcoat &mdash;
+          installed in one day, parked on in 24 hours, and backed by a <b>15-year written warranty</b>.
+          If it peels, we tear it out and redo it. You pay nothing.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#quote">Get my floor price</a>
+        <a class="btn btn--ghost" href="tel:+15550000000"><span>Call or text (555) 000-0000</span></a>
+      </div>
+      <p class="hero__note">Free on-site measure &middot; Fixed written price &middot; No deposit until install day</p>
+    </div>
+
+    <div class="floor">
+      <div class="floor__frame">
+        <canvas id="floorCanvas" width="880" height="660" role="img"
+                aria-label="Preview of a finished flake epoxy garage floor. Use the buttons below to change the flake blend."></canvas>
+        <span class="floor__tag" id="floorTag">Domino &middot; full broadcast</span>
+      </div>
+      <div class="swatches" id="swatches" role="group" aria-label="Choose a flake blend"></div>
+      <p class="hero__note">Tap a blend to see it. Twelve more in the sample case &mdash; we bring them to your driveway.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SPEC STRIP ============================ -->
+<section class="specs" aria-label="Key specifications">
+  <div class="wrap">
+    <div class="specs__grid">
+      <div class="spec"><span class="spec__n">1<span>day</span></span><span class="spec__l">In and out</span></div>
+      <div class="spec"><span class="spec__n">15<span>yr</span></span><span class="spec__l">Transferable warranty</span></div>
+      <div class="spec"><span class="spec__n">9<span>mil</span></span><span class="spec__l">Finished build</span></div>
+      <div class="spec"><span class="spec__n">24<span>hr</span></span><span class="spec__l">Until you park on it</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROBLEM ============================ -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Why floors fail</p>
+      <h2>Four ways a garage floor dies</h2>
+      <p class="lede">
+        Every peeling floor we tear out failed for one of these reasons. None of them are the coating's fault
+        &mdash; they are prep and chemistry shortcuts. Here is how we design each one out.
+      </p>
+    </div>
+    <div class="grid grid--2">
+      <article class="card">
+        <h3>Hot tire pickup</h3>
+        <p>Warm tires soften a weak film and lift it off the slab in strips the shape of your tread. It is the single most common failure on big-box kits.</p>
+        <p class="card__fix">FIX &rarr; Polyaspartic topcoat. It stays hard at tire temperature and does not re-soften.</p>
+      </article>
+      <article class="card">
+        <h3>No mechanical profile</h3>
+        <p>Acid etching from a bucket leaves the slab too smooth to grip. The coating sits on top like a sticker instead of keying into the concrete.</p>
+        <p class="card__fix">FIX &rarr; Diamond grind to a CSP-2 profile, every square foot, every time.</p>
+      </article>
+      <article class="card">
+        <h3>Moisture from below</h3>
+        <p>Slabs poured without a vapor barrier push water up through the concrete. It collects under the film and delaminates it from underneath.</p>
+        <p class="card__fix">FIX &rarr; Calcium chloride moisture test before we quote. High reading gets a vapor-tolerant primer.</p>
+      </article>
+      <article class="card">
+        <h3>UV ambering</h3>
+        <p>Straight epoxy yellows wherever daylight hits it. Six months later the strip inside the door is a different color than the rest of the floor.</p>
+        <p class="card__fix">FIX &rarr; Aliphatic polyaspartic topcoat. It holds its color with the door open all summer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SYSTEM ============================ -->
+<section class="sec sec--surface" id="system">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The build</p>
+      <h2>Four layers. Nine mils. One day.</h2>
+      <p class="lede">
+        A roll-on kit from the hardware store lands around 3 mils &mdash; roughly the thickness of a sandwich bag.
+        Here is what actually goes on your slab.
+      </p>
+    </div>
+    <div class="grid grid--2">
+      <article class="card">
+        <h3>01 &nbsp;Diamond grind</h3>
+        <p>Dust-shrouded planetary grinders open the pores of the slab to a CSP-2 profile. Cracks get chased, V-cut and filled with a structural polyurea. Oil spots are drawn out and burned off before anything is coated.</p>
+      </article>
+      <article class="card">
+        <h3>02 &nbsp;Epoxy base</h3>
+        <p>100% solids pigmented epoxy, squeegee-applied and back-rolled. No solvents, no water, no shrinkage &mdash; it cures to the same thickness it went down at, and it penetrates the profile we just cut.</p>
+      </article>
+      <article class="card">
+        <h3>03 &nbsp;Flake broadcast</h3>
+        <p>Vinyl flake thrown to full refusal, wall to wall, until the base is invisible. The next morning the excess is scraped and vacuumed back to a flat, even texture.</p>
+      </article>
+      <article class="card">
+        <h3>04 &nbsp;Polyaspartic topcoat</h3>
+        <p>Two clear coats over the flake. Abrasion-resistant, UV-stable, chemically resistant to brake fluid, gas, salt and battery acid. This is the layer your tires actually touch.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMPARE ============================ -->
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Straight comparison</p>
+      <h2>What you are actually choosing between</h2>
+      <p class="lede">
+        Three ways to get a coated garage floor. The last row is the one that matters &mdash; what the floor
+        costs you over ten years, including doing it again when it fails.
+      </p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">&nbsp;</th>
+            <th scope="col">Big-box DIY kit</th>
+            <th scope="col">Lowest bidder</th>
+            <th scope="col" class="is-us">Ironclad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Surface prep</th><td>Acid etch from a jug</td><td>Light buff or etch</td><td class="is-us">Diamond grind to CSP-2</td></tr>
+          <tr><th scope="row">Finished thickness</th><td>~3 mil</td><td>4&ndash;6 mil</td><td class="is-us">9 mil</td></tr>
+          <tr><th scope="row">Topcoat</th><td>Water-based acrylic</td><td>Second coat of epoxy</td><td class="is-us">Polyaspartic, UV-stable</td></tr>
+          <tr><th scope="row">Hot tire pickup</th><td>Common in year one</td><td>Possible</td><td class="is-us">Warranted against</td></tr>
+          <tr><th scope="row">Yellowing in sun</th><td>Yes</td><td>Yes</td><td class="is-us">No</td></tr>
+          <tr><th scope="row">Time to park on it</th><td>5&ndash;7 days</td><td>3&ndash;5 days</td><td class="is-us">24 hours</td></tr>
+          <tr><th scope="row">Your weekend</th><td>Two of them</td><td>Free</td><td class="is-us">Free</td></tr>
+          <tr><th scope="row">Warranty</th><td>None</td><td>1 year, verbal</td><td class="is-us">15 years, written, transferable</td></tr>
+          <tr class="row-total"><th scope="row">10-year cost</th><td>$1,400+ (3 redos)</td><td>$4,200+ (2 redos)</td><td class="is-us">$3,200 (once)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TIMELINE ============================ -->
+<section class="sec sec--slab" id="day">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow eyebrow--slab">Install day</p>
+      <h2>You leave for work. You come home to a new floor.</h2>
+      <p class="lede">A real schedule from a two-car garage. We handle the whole thing &mdash; you do not need to be home after the walkthrough.</p>
+    </div>
+    <div class="tl">
+      <div class="tl__i"><span class="tl__dot"></span><span class="tl__t">7:00 AM</span><h3>Clear &amp; mask</h3><p>We move what is on the floor, mask the walls and door tracks, and set up dust containment.</p></div>
+      <div class="tl__i"><span class="tl__dot"></span><span class="tl__t">8:00 AM</span><h3>Grind &amp; repair</h3><p>Planetary grinders open the slab. Cracks and pits get cut and filled while the dust is still down.</p></div>
+      <div class="tl__i"><span class="tl__dot"></span><span class="tl__t">11:00 AM</span><h3>Base &amp; flake</h3><p>Epoxy goes down and flake goes up, thrown to refusal until you cannot see the color underneath.</p></div>
+      <div class="tl__i"><span class="tl__dot"></span><span class="tl__t">3:00 PM</span><h3>Scrape &amp; topcoat</h3><p>Excess flake is scraped and vacuumed, then two clear polyaspartic coats. Walk on it tonight, park tomorrow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRICING ============================ -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Pricing</p>
+      <h2>What a finished floor costs</h2>
+      <p class="lede">
+        Real numbers, published, before you call. Every quote is fixed in writing after the measure &mdash;
+        no change orders, no surprises on install day.
+      </p>
+    </div>
+
+    <!-- Anchor row: expensive alternatives first, us last -->
+    <div class="anchor">
+      <div class="anchor__i"><span class="anchor__l">Tear out &amp; repour slab</span><span class="anchor__v">$9,000+</span></div>
+      <div class="anchor__i"><span class="anchor__l">Porcelain tile the garage</span><span class="anchor__v">$7,400</span></div>
+      <div class="anchor__i"><span class="anchor__l">Polished concrete</span><span class="anchor__v">$4,800</span></div>
+      <div class="anchor__i"><span class="anchor__l">Ironclad, 2-car, installed</span><span class="anchor__v">from $2,450</span></div>
+    </div>
+
+    <!-- REPLACE [[PRICES]] — set your own real numbers before launch -->
+    <div class="tiers">
+      <article class="tier">
+        <div class="stack" style="gap:8px">
+          <p class="eyebrow">Foundation</p>
+          <p class="tier__price">$2,450<sub>2-car / 400 sq ft</sub></p>
+          <p class="tier__for">A clean, solid, one-color floor that will outlast the car in front of it.</p>
+        </div>
+        <ul>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Diamond grind &amp; crack repair</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Solid color epoxy base</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Single polyaspartic topcoat</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>10-year</b> written warranty</span></li>
+        </ul>
+        <a class="btn btn--ghost" href="#quote"><span>Price my garage</span></a>
+      </article>
+
+      <article class="tier tier--best">
+        <span class="tier__flag">9 of 10 customers pick this</span>
+        <div class="stack" style="gap:8px">
+          <p class="eyebrow">Signature flake</p>
+          <p class="tier__price">$3,200<sub>2-car / 400 sq ft</sub></p>
+          <p class="tier__for">The showroom floor. Full flake, hides everything, cleans with a mop.</p>
+        </div>
+        <ul>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Everything in Foundation</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>Full flake broadcast</b>, 16 blends</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>Double</b> polyaspartic topcoat</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Coved edges at the walls</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>15-year</b> transferable warranty</span></li>
+        </ul>
+        <a class="btn btn--primary" href="#quote">Price my garage</a>
+      </article>
+
+      <article class="tier">
+        <div class="stack" style="gap:8px">
+          <p class="eyebrow">Metallic</p>
+          <p class="tier__price">$4,600<sub>2-car / 400 sq ft</sub></p>
+          <p class="tier__for">A poured, marbled, one-of-a-kind floor. No two are the same.</p>
+        </div>
+        <ul>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Everything in Signature</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Hand-poured metallic pigment</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Custom color session on site</span></li>
+          <li><svg class="tick" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6l3.5 3.5L11 2" stroke="currentColor" stroke-width="2" fill="none"/></svg><span><b>15-year</b> transferable warranty</span></li>
+        </ul>
+        <a class="btn btn--ghost" href="#quote"><span>Price my garage</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GUARANTEE ============================ -->
+<section class="sec sec--surface" id="guarantee">
+  <div class="wrap">
+    <div class="guar">
+      <div class="stack stack--lg">
+        <svg class="seal" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M50 5 8 20v32c0 23 18 38 42 43 24-5 42-20 42-43V20L50 5Z" stroke="#E0A11B" stroke-width="3"/>
+          <path d="M50 16 19 27v25c0 17.5 13.5 29 31 33 17.5-4 31-15.5 31-33V27L50 16Z" fill="#E0A11B" opacity=".12"/>
+          <path d="M34 51l11 11 22-24" stroke="#E0A11B" stroke-width="5" stroke-linecap="square"/>
+        </svg>
+        <div class="stack">
+          <p class="eyebrow eyebrow--slab">Risk, removed</p>
+          <h2>The Ironclad Guarantee</h2>
+          <p class="lede">
+            The name is the promise. Four things we put in writing on every job, signed before we grind a single square foot.
+          </p>
+        </div>
+      </div>
+      <div class="guar__list">
+        <div class="guar__i">
+          <h3>If it peels, we redo it free</h3>
+          <p>Delamination, hot tire pickup, bubbling or flaking inside 15 years: we tear it out and reinstall at our cost. Labor and material both.</p>
+        </div>
+        <div class="guar__i">
+          <h3>One day, or we pay you</h3>
+          <p>If your garage is not usable the next morning, we credit $250 a day until it is. It has not happened yet. It is still in the contract.</p>
+        </div>
+        <div class="guar__i">
+          <h3>The price on the quote is the price</h3>
+          <p>Fixed in writing after the measure. Cracks, pits and oil stains are included &mdash; we find them before we quote, not after.</p>
+        </div>
+        <div class="guar__i">
+          <h3>It transfers when you sell</h3>
+          <p>The warranty follows the house, not you. Hand the buyer the certificate and it keeps running for the balance of the term.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROOF ============================ -->
+<!-- REPLACE [[REVIEWS]] — these are TEMPLATE slots, not real reviews.
+     Swap in verbatim quotes from real customers and delete the "sample copy" chips. -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Neighbors</p>
+      <h2>What the last hundred floors sounded like</h2>
+      <p class="lede">
+        Specific beats glowing. When you collect reviews, ask for the detail &mdash; the street, the mess they
+        expected, the thing that surprised them. That is what a stranger believes.
+      </p>
+    </div>
+    <div class="grid grid--3">
+      <figure class="quote">
+        <span class="sample">Sample copy &mdash; replace</span>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+        </div>
+        <blockquote>&ldquo;I braced for dust through the whole house. They ran a vacuum shroud on the grinder and my wife never knew they were here until the door opened.&rdquo;</blockquote>
+        <figcaption>[[NAME]] &middot; [[NEIGHBORHOOD]] &middot; 2-car, Domino</figcaption>
+      </figure>
+      <figure class="quote">
+        <span class="sample">Sample copy &mdash; replace</span>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+        </div>
+        <blockquote>&ldquo;Third quote I got and the only one that put the crack repair on the estimate instead of calling it an extra later.&rdquo;</blockquote>
+        <figcaption>[[NAME]] &middot; [[NEIGHBORHOOD]] &middot; 3-car, Tungsten</figcaption>
+      </figure>
+      <figure class="quote">
+        <span class="sample">Sample copy &mdash; replace</span>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L8 12.3 3.1 15.2l1.3-5.6L0 5.8l5.8-.5L8 0z"/></svg>
+        </div>
+        <blockquote>&ldquo;Two winters of road salt and it still mops clean. The old floor used to hold a white ring under every tire.&rdquo;</blockquote>
+        <figcaption>[[NAME]] &middot; [[NEIGHBORHOOD]] &middot; 2-car, Glacier</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMMERCIAL ============================ -->
+<section class="sec sec--slab" id="commercial">
+  <div class="wrap comm">
+    <div class="stack stack--lg">
+      <div class="stack">
+        <p class="eyebrow eyebrow--slab">Commercial</p>
+        <h2>We work the hours you are closed.</h2>
+        <p class="lede">
+          The real cost of a shop floor is not the coating &mdash; it is the days you cannot open. We schedule
+          nights and weekends, phase the work bay by bay, and hand you a floor that passes inspection.
+        </p>
+      </div>
+      <div class="chips">
+        <span class="chip">Auto &amp; fleet shops</span>
+        <span class="chip">Restaurant kitchens</span>
+        <span class="chip">Warehouses</span>
+        <span class="chip">Showrooms</span>
+        <span class="chip">Breweries</span>
+        <span class="chip">Clinics &amp; labs</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#quote">Request a commercial bid</a>
+      </div>
+    </div>
+    <div class="grid grid--2" style="align-content:start">
+      <article class="card" style="background:#0E181C;border-color:var(--slab-line)">
+        <h3 style="color:#fff">Zero downtime scheduling</h3>
+        <p style="color:var(--slab-steel)">Nights, weekends, or bay-by-bay phasing so you never close a full day.</p>
+      </article>
+      <article class="card" style="background:#0E181C;border-color:var(--slab-line)">
+        <h3 style="color:#fff">Slip-rated finishes</h3>
+        <p style="color:var(--slab-steel)">Aggregate broadcast tuned to your traffic and your insurer's requirement.</p>
+      </article>
+      <article class="card" style="background:#0E181C;border-color:var(--slab-line)">
+        <h3 style="color:#fff">Health-code ready</h3>
+        <p style="color:var(--slab-steel)">Integral coved base, seamless corners, nothing for an inspector to flag.</p>
+      </article>
+      <article class="card" style="background:#0E181C;border-color:var(--slab-line)">
+        <h3 style="color:#fff">Licensed &amp; insured</h3>
+        <p style="color:var(--slab-steel)">COI and W-9 to your PM before the crew arrives. [[LICENSE #]]</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Before you call</p>
+      <h2>The questions everybody asks</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Why is this triple the price of the kit at the hardware store?</summary>
+        <p>Because a third of the cost is the grinder, not the bucket. The kit gives you the coating and leaves the hard part &mdash; opening the concrete so it bonds &mdash; to a jug of acid and a stiff broom. That is the step that decides whether the floor is still there in five years. You are also buying two of your weekends back and a warranty that survives the sale of the house.</p>
+      </details>
+      <details>
+        <summary>Will it be slippery when it is wet?</summary>
+        <p>A flake floor has texture built in and is grippier wet than bare sealed concrete. If you want more &mdash; a sloped driveway apron, a shop that hoses down, older parents on the property &mdash; we broadcast a fine anti-slip aggregate into the topcoat. Say the word at the measure; it is a no-charge option.</p>
+      </details>
+      <details>
+        <summary>My slab is cracked and oil-stained. Is it too far gone?</summary>
+        <p>Almost never. Cracks get V-cut and filled with a structural polyurea that ends up stronger than the concrete around it. Oil is drawn out and burned off before we coat. The only true disqualifier is active structural movement or standing moisture, and we test for both before we quote &mdash; if your slab fails, we tell you and we do not take the job.</p>
+      </details>
+      <details>
+        <summary>Do I have to empty the whole garage?</summary>
+        <p>Clear what you can, and we will handle the rest. Shelving, freezers and workbenches get moved and put back. Anything you would rather we did not touch, just tell us at the walkthrough and we will work around it.</p>
+      </details>
+      <details>
+        <summary>How long until I can park on it?</summary>
+        <p>Walk on it the same evening, park on it 24 hours after the last coat. That is the polyaspartic doing the work &mdash; a straight epoxy floor keeps you off the slab for the better part of a week.</p>
+      </details>
+      <details>
+        <summary>Can you install in the winter?</summary>
+        <p>Yes. Polyaspartic cures down to about 0&deg;F, so an unheated garage in January is not a problem. Winter is our shortest lead time &mdash; if you can wait for cold weather, you will get on the calendar faster.</p>
+      </details>
+      <details>
+        <summary>How do I take care of it?</summary>
+        <p>Dust mop, or hose it out and squeegee. No wax, no sealer, no annual anything. Do not use a metal shovel or a torch on it and it will look the same in year ten as it did on day two.</p>
+      </details>
+      <details>
+        <summary>Do you offer financing?</summary>
+        <p>[[REPLACE &mdash; if you offer financing, name the provider, the term, and the monthly payment on your most popular package. &ldquo;$3,200&rdquo; converts worse than &ldquo;$67 a month.&rdquo; If you do not offer it yet, delete this question.]]</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE FORM ============================ -->
+<section class="sec sec--surface" id="quote">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Free measure</p>
+      <h2>Get your number in 24 hours</h2>
+      <p class="lede">Three taps. No phone tree, no sales visit you cannot get out of, and a real price &mdash; not a range.</p>
+    </div>
+    <div class="quoteform">
+      <form class="qf" id="qf" novalidate>
+        <div class="qf__step">
+          <p class="qf__q"><i>01</i> How big is the space?</p>
+          <div class="opts" role="group" aria-label="Garage size" data-group="size">
+            <button type="button" class="opt" aria-pressed="false" data-v="1-car">
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true"><rect x="1" y="1" width="10" height="16" stroke="currentColor" stroke-width="1.6"/></svg>1 car</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="2-car">
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true"><rect x="1" y="1" width="10" height="16" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="1" width="10" height="16" stroke="currentColor" stroke-width="1.6"/></svg>2 car</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="3-car">
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true"><rect x="1" y="1" width="7" height="16" stroke="currentColor" stroke-width="1.6"/><rect x="9.5" y="1" width="7" height="16" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="1" width="7" height="16" stroke="currentColor" stroke-width="1.6"/></svg>3 car</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="commercial">
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true"><path d="M1 17V6l12-5 12 5v11" stroke="currentColor" stroke-width="1.6"/></svg>Shop</button>
+          </div>
+        </div>
+
+        <div class="qf__step">
+          <p class="qf__q"><i>02</i> When do you want it done?</p>
+          <div class="opts opts--wide" role="group" aria-label="Timeline" data-group="when">
+            <button type="button" class="opt opt--row" aria-pressed="false" data-v="asap">As soon as possible</button>
+            <button type="button" class="opt opt--row" aria-pressed="false" data-v="1-3mo">Next month or two</button>
+            <button type="button" class="opt opt--row" aria-pressed="false" data-v="planning">Just planning</button>
+          </div>
+        </div>
+
+        <div class="qf__step">
+          <p class="qf__q"><i>03</i> Where do we send the number?</p>
+          <div class="fields">
+            <label class="fl">Name<input type="text" name="name" autocomplete="name" required></label>
+            <label class="fl">Mobile<input type="tel" name="phone" autocomplete="tel" required></label>
+            <label class="fl" style="grid-column:1/-1">Street address<input type="text" name="address" autocomplete="street-address"></label>
+          </div>
+        </div>
+
+        <div class="qf__foot">
+          <button class="btn btn--primary" type="submit">Send me my price</button>
+          <p class="qf__micro">
+            Takes about 20 seconds. We reply within one business day with a real number.<br>
+            No spam, no reselling your info, and we will not call you twice if you say no.
+          </p>
+        </div>
+
+        <div class="qf__done" role="status">
+          <h3>That is all we needed.</h3>
+          <p id="qfSummary"></p>
+          <p><b>What happens next:</b> we text you a time window, take 15 minutes to measure and moisture-test the slab, and hand you a fixed written price before we leave. No deposit until install day.</p>
+        </div>
+      </form>
+
+      <aside class="side">
+        <div class="slots">
+          <!-- REPLACE [[SLOTS]] — keep this honest. Update it, or delete it. -->
+          <strong>4 install days left this month</strong>
+          <span>Updated [[DATE]] &middot; next opening [[DATE]]</span>
+        </div>
+        <div class="side__i">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h4l2 5-2.5 1.5a11 11 0 005 5L14 12l5 2v4a1 1 0 01-1 1A15 15 0 013 5a1 1 0 011-2Z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><h3>Rather just talk?</h3><p>Call or text <a href="tel:+15550000000">(555) 000-0000</a>. A person answers, not a call center.</p></div>
+        </div>
+        <div class="side__i">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" stroke="currentColor" stroke-width="1.6"/><path d="M2 5l8 6 8-6" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><h3>Send a photo instead</h3><p>Text a picture of your garage and the door width. We can usually quote it within $200 without coming out.</p></div>
+        </div>
+        <div class="side__i">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 5v6c0 4.4 3 7.3 7 8 4-.7 7-3.6 7-8V5l-7-3Z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><h3>Licensed, insured, bonded</h3><p>[[LICENSE #]] &middot; $2M liability &middot; COI on request before we start.</p></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__in">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:14px">
+          <svg class="logo__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2 3 7v10c0 7.2 5.3 11.8 13 13 7.7-1.2 13-5.8 13-13V7L16 2Z" fill="#19A6B2"/>
+            <path d="M16 2 3 7v10c0 7.2 5.3 11.8 13 13V2Z" fill="#0C6B75"/>
+            <path d="M8.5 15.5h15M8.5 20h15" stroke="#060D0F" stroke-width="2.1" stroke-linecap="square"/>
+          </svg>
+          <span class="logo__txt">Ironclad<small>Coatings</small></span>
+        </a>
+        <p style="max-width:34ch">One-day garage and commercial floor coatings in [[CITY]] and [[SERVICE_AREA]].</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#system">The system</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#guarantee">Guarantee</a></li>
+          <li><a href="#commercial">Commercial</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15550000000">(555) 000-0000</a></li>
+          <li><a href="mailto:hello@ironcladcoatings.com">hello@ironcladcoatings.com</a></li>
+          <li>Mon&ndash;Sat, 7am&ndash;7pm</li>
+          <li>[[LICENSE #]]</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot__legal">&copy; <span id="yr">2026</span> Ironclad Coatings &middot; Licensed &amp; insured &middot; Warranty terms provided in writing with every estimate.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a href="tel:+15550000000">Call now</a>
+  <a href="#quote">Get my price</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- flake blends ----------------
+     Each blend: the epoxy base color plus the vinyl chips broadcast over it. */
+  var BLENDS = [
+    { id:"domino",    name:"Domino",    base:"#1A1A1A", flakes:["#F2F2F0","#9A9A99","#5A5A59","#080808"] },
+    { id:"tungsten",  name:"Tungsten",  base:"#5C5F61", flakes:["#E8EAEA","#B9BDBE","#2E3234","#8C9092"] },
+    { id:"glacier",   name:"Glacier",   base:"#78868C", flakes:["#EDF2F4","#B7C6CC","#26343A","#6E8894"] },
+    { id:"copperhead",name:"Copperhead",base:"#241C17", flakes:["#C87B3E","#8A5A2E","#E0C39A","#0F0C0A"] },
+    { id:"sandstone", name:"Sandstone", base:"#8A7A62", flakes:["#EDE3D2","#B9A88C","#453B2F","#D6C4A8"] },
+    { id:"blackout",  name:"Blackout",  base:"#0B0B0C", flakes:["#3A3A3C","#1B1B1D","#565658","#000000"] }
+  ];
+
+  /* Seeded RNG so a blend renders identically every time you come back to it. */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function seedOf(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  /* Paint a flake floor into any 2d context. */
+  function paintFloor(ctx, w, h, blend, density) {
+    var r = rng(seedOf(blend.id));
+    var i, n;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = blend.base;
+    ctx.fillRect(0, 0, w, h);
+
+    /* flake broadcast, thrown to refusal */
+    n = Math.round(w * h / density);
+    for (i = 0; i < n; i++) {
+      var x = r() * w,
+          y = r() * h,
+          rad = (w / 260) * (0.45 + r() * 1.15),
+          col = blend.flakes[(r() * blend.flakes.length) | 0];
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(r() * Math.PI);
+      ctx.globalAlpha = 0.7 + r() * 0.3;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rad, rad * (0.5 + r() * 0.5), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------------- hero floor ---------------- */
+  var cv = document.getElementById("floorCanvas");
+  var tag = document.getElementById("floorTag");
+  var sw = document.getElementById("swatches");
+
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height;
+
+    var draw = function (blend) {
+      paintFloor(ctx, W, H, blend, 26);
+
+      /* clear polyaspartic topcoat: two soft light rakes off the open door */
+      var g = ctx.createLinearGradient(0, H, W, 0);
+      g.addColorStop(0.00, "rgba(255,255,255,0)");
+      g.addColorStop(0.34, "rgba(255,255,255,0.10)");
+      g.addColorStop(0.47, "rgba(255,255,255,0.22)");
+      g.addColorStop(0.58, "rgba(255,255,255,0.07)");
+      g.addColorStop(1.00, "rgba(255,255,255,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      /* a bright reflected band, the way a real gloss floor catches the doorway */
+      var g2 = ctx.createLinearGradient(0, H * 0.16, 0, H * 0.44);
+      g2.addColorStop(0, "rgba(255,255,255,0)");
+      g2.addColorStop(0.5, "rgba(255,255,255,0.13)");
+      g2.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      /* corners fall off toward the walls */
+      var v = ctx.createRadialGradient(W * 0.5, H * 0.42, H * 0.18, W * 0.5, H * 0.5, H * 1.05);
+      v.addColorStop(0, "rgba(0,0,0,0)");
+      v.addColorStop(1, "rgba(0,0,0,0.52)");
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    /* mini swatch chips, painted with the same routine */
+    var chipFor = function (blend) {
+      var c = document.createElement("canvas");
+      c.width = 38; c.height = 38;
+      paintFloor(c.getContext("2d"), 38, 38, blend, 9);
+      return c.toDataURL();
+    };
+
+    BLENDS.forEach(function (blend, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sw";
+      b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+      var chip = document.createElement("span");
+      chip.className = "sw__chip";
+      chip.style.backgroundImage = "url(" + chipFor(blend) + ")";
+      chip.style.backgroundSize = "cover";
+      b.appendChild(chip);
+      b.appendChild(document.createTextNode(blend.name));
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(sw.children, function (el) { el.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        draw(blend);
+        tag.textContent = blend.name + " · full broadcast";
+        cv.setAttribute("aria-label", "Preview of a finished " + blend.name + " flake epoxy garage floor.");
+      });
+      sw.appendChild(b);
+    });
+
+    draw(BLENDS[0]);
+  }
+
+  /* ---------------- quote form ----------------
+     Easy visual choices first, contact details last: people finish what they have started. */
+  var qf = document.getElementById("qf");
+  if (qf) {
+    var picked = {};
+
+    Array.prototype.forEach.call(qf.querySelectorAll("[data-group]"), function (group) {
+      var key = group.getAttribute("data-group");
+      Array.prototype.forEach.call(group.querySelectorAll(".opt"), function (opt) {
+        opt.addEventListener("click", function () {
+          Array.prototype.forEach.call(group.querySelectorAll(".opt"), function (o) {
+            o.setAttribute("aria-pressed", "false");
+          });
+          opt.setAttribute("aria-pressed", "true");
+          picked[key] = opt.getAttribute("data-v");
+        });
+      });
+    });
+
+    qf.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var name  = qf.elements.name.value.trim();
+      var phone = qf.elements.phone.value.trim();
+      if (!name || !phone) {
+        (name ? qf.elements.phone : qf.elements.name).focus();
+        return;
+      }
+
+      /* TODO: POST to your endpoint (Formspree / Netlify Forms / your CRM).
+         Until then nothing is transmitted anywhere. */
+      document.getElementById("qfSummary").textContent =
+        "Thanks " + name + " — we have your " + (picked.size || "garage") +
+        " down for a measure and we will text " + phone + " with a window.";
+      qf.classList.add("is-done");
+      qf.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  var yr = document.getElementById("yr");
+  if (yr) { yr.textContent = new Date().getFullYear(); }
+})();
+</script>
